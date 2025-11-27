@@ -1,0 +1,25 @@
+# Production folder gitignore
+
+# Environment files
+.env
+*.env.local
+
+# Docker volumes data
+docker/mysql/data/
+docker/redis/data/
+
+# SSL certificates
+docker/ssl/*.pem
+docker/ssl/*.key
+
+# Logs
+*.log
+
+# Backups
+backups/
+*.sql
+*.tar.gz
+
+# OS files
+.DS_Store
+Thumbs.db

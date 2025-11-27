@@ -1,0 +1,22 @@
+<VirtualHost *:80>
+    ServerName {{DOMAIN}}
+    ServerAlias www.{{DOMAIN}}
+
+    ServerAdmin admin@{{DOMAIN}}
+    DocumentRoot {{APP_DIR}}/public
+
+    <Directory {{APP_DIR}}/public>
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/ourotech-error.log
+    CustomLog ${APACHE_LOG_DIR}/ourotech-access.log combined
+
+    # Redirect to HTTPS
+    RewriteEngine on
+    RewriteCond %{SERVER_NAME} ={{DOMAIN}} [OR]
+    RewriteCond %{SERVER_NAME} =www.{{DOMAIN}}
+    RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
