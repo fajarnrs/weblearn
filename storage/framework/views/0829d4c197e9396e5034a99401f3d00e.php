@@ -1,6 +1,168 @@
 <?php $__env->startSection('title', $post->title); ?>
 <?php $__env->startSection('meta_description', $post->excerpt ?? substr(strip_tags($post->content), 0, 160)); ?>
 
+<?php $__env->startPush('styles'); ?>
+<!-- Prism.js Theme - One Dark -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+<!-- Prism Copy Button Plugin CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
+<style>
+    /* Code block wrapper with copy button */
+    .content-body .code-wrapper {
+        position: relative;
+        margin: 1.5rem 0;
+    }
+    
+    .content-body pre {
+        background-color: #272822 !important;
+        border-radius: 0.5rem !important;
+        padding: 1.25rem 3rem 1.25rem 1.25rem !important;
+        overflow-x: auto !important;
+        margin: 0 !important;
+    }
+    
+    .content-body pre code {
+        font-family: 'Courier New', Courier, monospace !important;
+        font-size: 0.875rem !important;
+        line-height: 1.7 !important;
+        color: #f8f8f2 !important;
+    }
+    
+    /* Override Prism colors for better visibility */
+    .content-body pre[class*="language-"],
+    .content-body code[class*="language-"] {
+        background: #272822 !important;
+        color: #f8f8f2 !important;
+        text-shadow: 0 1px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    /* Copy button styling */
+    .copy-button {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        z-index: 10;
+    }
+    
+    .copy-button:hover {
+        background-color: #2563eb;
+        transform: scale(1.05);
+    }
+    
+    .copy-button.copied {
+        background-color: #10b981;
+    }
+    
+    .copy-button svg {
+        width: 1rem;
+        height: 1rem;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 0.25rem;
+    }
+</style>
+<?php $__env->stopPush(); ?>
+
+<?php $__env->startPush('scripts'); ?>
+<!-- Prism.js Core -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<!-- Prism.js Languages -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+
+<script>
+    // Auto-detect and highlight code blocks with copy button
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.content-body pre').forEach(function(pre) {
+            // Wrap pre in a div for positioning
+            const wrapper = document.createElement('div');
+            wrapper.className = 'code-wrapper';
+            pre.parentNode.insertBefore(wrapper, pre);
+            wrapper.appendChild(pre);
+            
+            if (!pre.querySelector('code')) {
+                // Wrap text in code tag if not already wrapped
+                const code = document.createElement('code');
+                code.textContent = pre.textContent;
+                
+                // Auto-detect language
+                const text = pre.textContent.toLowerCase();
+                if (text.includes('php') || text.includes('namespace') || text.includes('class ')) {
+                    code.className = 'language-php';
+                } else if (text.includes('sudo') || text.includes('apt') || text.includes('cd ') || text.includes('ls ') || text.includes('git ')) {
+                    code.className = 'language-bash';
+                } else if (text.includes('const ') || text.includes('let ') || text.includes('var ')) {
+                    code.className = 'language-javascript';
+                } else if (text.includes('def ') || text.includes('import ') || text.includes('print(')) {
+                    code.className = 'language-python';
+                } else if (text.includes('select ') || text.includes('insert ') || text.includes('update ')) {
+                    code.className = 'language-sql';
+                } else {
+                    code.className = 'language-bash'; // default to bash
+                }
+                
+                pre.textContent = '';
+                pre.appendChild(code);
+            }
+            
+            // Add copy button
+            const copyButton = document.createElement('button');
+            copyButton.className = 'copy-button';
+            copyButton.innerHTML = `
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                Salin
+            `;
+            
+            copyButton.addEventListener('click', function() {
+                const code = pre.querySelector('code') || pre;
+                const text = code.textContent;
+                
+                navigator.clipboard.writeText(text).then(function() {
+                    copyButton.innerHTML = `
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Tersalin!
+                    `;
+                    copyButton.classList.add('copied');
+                    
+                    setTimeout(function() {
+                        copyButton.innerHTML = `
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            Salin
+                        `;
+                        copyButton.classList.remove('copied');
+                    }, 2000);
+                });
+            });
+            
+            wrapper.appendChild(copyButton);
+        });
+        
+        // Highlight all code blocks
+        Prism.highlightAll();
+    });
+</script>
+<?php $__env->stopPush(); ?>
+
 <?php $__env->startSection('content'); ?>
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <!-- Breadcrumb -->

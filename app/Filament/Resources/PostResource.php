@@ -249,7 +249,9 @@ class PostResource extends Resource
                         Forms\Components\FileUpload::make('featured_image')
                             ->label('Gambar Artikel')
                             ->image()
+                            ->disk('public')
                             ->directory('featured-images')
+                            ->visibility('public')
                             ->maxSize(5120)
                             ->imageEditor()
                             ->imageEditorAspectRatios([
@@ -355,6 +357,7 @@ class PostResource extends Resource
     {
         return [
             'index' => Pages\ManagePosts::route('/'),
+            'create' => Pages\CreatePost::route('/create'),
         ];
     }
 

@@ -13,7 +13,10 @@ class ManagePosts extends ManageRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            Actions\Action::make('create')
+                ->label('Buat Artikel')
+                ->icon('heroicon-o-plus')
+                ->url(PostResource::getUrl('create')),
         ];
     }
 }

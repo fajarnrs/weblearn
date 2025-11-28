@@ -9,3 +9,58 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* Custom styles for code blocks - Override Tailwind Prose defaults */
+.content-body pre {
+    background-color: #1f2937 !important;
+    color: #ffffff !important;
+    border-radius: 0.5rem !important;
+    overflow-x: auto !important;
+    padding: 1.25rem !important;
+    font-family: 'Courier New', Courier, monospace !important;
+    font-size: 0.875rem !important;
+    line-height: 1.7 !important;
+}
+
+.content-body pre code {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    font-family: inherit !important;
+}
+
+/* Nuclear option - force EVERYTHING inside pre to be white */
+.content-body pre,
+.content-body pre *,
+.content-body pre code,
+.content-body pre code *,
+.content-body pre span,
+.content-body pre div {
+    color: #ffffff !important;
+    background-color: transparent !important;
+}
+
+/* Also target .prose class */
+.prose pre {
+    background-color: #1f2937 !important;
+    color: #ffffff !important;
+    border-radius: 0.5rem !important;
+    padding: 1.25rem !important;
+}
+
+.prose pre,
+.prose pre *,
+.prose pre code,
+.prose pre code *,
+.prose pre span {
+    color: #ffffff !important;
+}
+
+/* Override inline code styling */
+.prose :not(pre) > code,
+.content-body :not(pre) > code {
+    color: #e11d48 !important;
+    background-color: #fef2f2 !important;
+    padding: 0.125rem 0.375rem !important;
+    border-radius: 0.25rem !important;
+    font-weight: 600 !important;
+}

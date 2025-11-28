@@ -124,15 +124,24 @@
         <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <?php $__currentLoopData = $posts; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $post): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                 <article class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100">
-                    <!-- Featured Image Placeholder -->
-                    <div class="relative h-48 bg-gradient-to-br from-indigo-400 via-purple-400 to-pink-400 overflow-hidden">
-                        <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-10 transition-all"></div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <svg class="w-20 h-20 text-white opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                            </svg>
+                    <!-- Featured Image -->
+                    <?php if($post->featured_image): ?>
+                        <div class="relative h-48 overflow-hidden bg-gray-100">
+                            <img src="<?php echo e(asset('storage/' . $post->featured_image)); ?>" 
+                                 alt="<?php echo e($post->title); ?>" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
                         </div>
-                    </div>
+                    <?php else: ?>
+                        <div class="relative h-48 bg-gradient-to-br from-indigo-400 via-purple-400 to-pink-400 overflow-hidden">
+                            <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-10 transition-all"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg class="w-20 h-20 text-white opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    <?php endif; ?>
 
                     <div class="p-6">
                         <!-- Date Badge -->

@@ -15,7 +15,6 @@ class HomeController extends Controller
             ->with(['posts' => function($query) {
                 $query->select('id', 'category_id', 'view_count');
             }])
-            ->has('posts')
             ->orderBy('order')
             ->get();
         
